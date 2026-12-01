@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Chemistry 2 — WHAT Prompt</title>
+
+  <style>
+
+    * {
+
+      box-sizing: border-box;
+
+      margin: 0;
+
+      padding: 0;
+
+    }
+
+    body {
+
+      min-height: 100vh;
+
+      display: flex;
+
+      justify-content: center;
+
+      align-items: center;
+
+      padding: 2rem 1rem;
+
+      font-family: 'Segoe UI', system-ui, sans-serif;
+
+      color: #f4f6ff;
+
+      background:
+
+        radial-gradient(circle at 20% 20%, rgba(127, 90, 240, 0.25), transparent 45%),
+
+        radial-gradient(circle at 80% 80%, rgba(94, 234, 212, 0.15), transparent 50%),
+
+        #050714;
+
+    }
+
+    .table-container {
+
+      width: 100%;
+
+      max-width: 900px;
+
+      background: linear-gradient(145deg, rgba(24, 32, 74, 0.85), rgba(10, 14, 36, 0.94));
+
+      border: 1px solid rgba(139, 92, 246, 0.45);
+
+      border-radius: 20px;
+
+      padding: 2rem;
+
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65);
+
+      overflow-x: auto;
+
+    }
+
+    .galaxy-table {
+
+      width: 100%;
+
+      border-collapse: collapse;
+
+    }
+
+    .galaxy-table caption {
+
+      font-size: 1.85rem;
+
+      font-weight: 800;
+
+      letter-spacing: 1px;
+
+      margin-bottom: 1.4rem;
+
+      text-align: center;
+
+      color: #a5b4fc;
+
+    }
+
+    .galaxy-table th,
+
+    .galaxy-table td {
+
+      padding: 1rem 1.25rem;
+
+      text-align: left;
+
+      border-bottom: 1px solid rgba(165, 180, 252, 0.16);
+
+      vertical-align: top;
+
+    }
+
+    .galaxy-table thead tr {
+
+      background: rgba(127, 90, 240, 0.25);
+
+    }
+
+    .galaxy-table th {
+
+      font-size: 0.88rem;
+
+      text-transform: uppercase;
+
+      letter-spacing: 1.2px;
+
+      color: #5eead4;
+
+      font-weight: 700;
+
+    }
+
+    .galaxy-table tbody tr {
+
+      transition: background 0.25s ease;
+
+    }
+
+    .galaxy-table tbody tr:nth-child(even) {
+
+      background: rgba(255, 255, 255, 0.025);
+
+    }
+
+    .galaxy-table tbody tr:hover {
+
+      background: rgba(94, 234, 212, 0.12);
+
+    }
+
+    .galaxy-table tbody tr:last-child td {
+
+      border-bottom: none;
+
+    }
+
+    .galaxy-table td:first-child {
+
+      font-weight: 600;
+
+      color: #ffffff;
+
+      width: 30%;
+
+    }
+
+    .galaxy-table td:last-child {
+
+      color: #c7d2fe;
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <div class="table-container">
+
+    <table class="galaxy-table">
+
+      <caption>✦ CHEMISTRY 2 —Explaination Prompt</caption>
+
+      <thead>
+
+        <tr>
+
+          <th>5 ESSENTIAL PARTS OF AN AI PROMPT</th>
+
+          <th>CHEMISTRY 2 EXAMPLES</th>
+
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        <!-- EXAMPLE 1 -->
+
+        <tr>
+
+          <td>ROLE</td>
+
+          <td>Act as a Chemistry 2 teacher.</td>
+
+        </tr>
+
+        <tr>
+
+          <td>TASK</td>
+
+          <td>Explain how to balance chemical equations.</td>
+
+        </tr>
+
+        <tr>
+
+          <td>CONTEXT</td>
+
+          <td>I am a Grade 11 STEM student learning chemical reactions.</td>
+
+        </tr>
+
+        <tr>
+
+          <td>CONSTRAINTS</td>
+
+          <td>Use simple words and show the steps clearly.</td>
+
+        </tr>
+
+        <tr>
+
+          <td>FORMAT</td>
+
+          <td>Provide a step-by-step explanation with one example.</td>
+
+        </tr>
+
+        <tr>
+
+          <td>FINAL PROMPT</td>
+
+          <td>Act as a Chemistry 2 teacher. Explain how to balance chemical equations for a Grade 11 STEM student. Use simple words and show the steps clearly. Provide a step-by-step explanation with one example.</td>
+
+        </tr>
+
+        <!-- EXAMPLE 2 -->
+
+        <tr>
+
+          <td>ROLE</td>
+
+          <td>Act as a chemistry tutor.</td>
+
+        </tr>
+
+        <tr>
+
+          <td>TASK</td>
+
+          <td>Explain the five types of chemical reactions.</td>
+
+        </tr>
+
+        <tr>
+
+          <td>CONTEXT</td>
+
+          <td>I need to understand synthesis, decomposition, single replacement, double replacement, and combustion.</td>
+
+        </tr>
+
+        <tr>
+
+          <td>CONSTRAINTS</td>
+
+          <td>Give accurate and easy-to-understand examples.</td>
+
+        </tr>
+
+        <tr>
+
+          <td>FORMAT</td>
+
+          <td>Use a table with definitions and balanced equations.</td>
+
+        </tr>
+
+        <tr>
+
+          <td>FINAL PROMPT</td>
+
+          <td>Act as a chemistry tutor. Explain the five types of chemical reactions: synthesis, decomposition, single replacement, double replacement, and combustion. Give accurate and easy-to-understand examples. Use a table with definitions and balanced equations.</td>
+
+        </tr>
+
+        <!-- EXAMPLE 3 -->
+
+        <tr>
+
+          <td>ROLE</td>
+
+          <td>Act as a Chemistry 2 instructor.</td>
+
+        </tr>
+
+        <tr>
+
+          <td>TASK</td>
+
+          <td>Teach me how to solve stoichiometry problems.</td>
+
+        </tr>
+
+        <tr>
+
+          <td>CONTEXT</td>
+
+          <td>I am learning how to use mole ratios in balanced chemical equations.</td>
+
+        </tr>
+
+        <tr>
+
+          <td>CONSTRAINTS</td>
+
+          <td>Explain each calculation and include the correct units.</td>
+
+        </tr>
+
+        <tr>
+
+          <td>FORMAT</td>
+
+          <td>Present the solution using step-by-step calculations.</td>
+
+        </tr>
+
+        <tr>
+
+          <td>FINAL PROMPT</td>
+
+          <td>Act as a Chemistry 2 instructor. Teach me how to solve stoichiometry problems using mole ratios in balanced chemical equations. Explain each calculation and include the correct units. Present the solution using step-by-step calculations.</td>
+
+        </tr>
+
+        <!-- EXAMPLE 4 -->
+
+        <tr>
+
+          <td>ROLE</td>
+
+          <td>Act as a science educator.</td>
+
+        </tr>
+
+        <tr>
+
+          <td>TASK</td>
+
+          <td>Explain the mole concept and Avogadro's number.</td>
+
+        </tr>
+
+        <tr>
+
+          <td>CONTEXT</td>
+
+          <td>I need to convert between moles, particles, and mass.</td>
+
+        </tr>
+
+        <tr>
+
+          <td>CONSTRAINTS</td>
+
+          <td>Use simple explanations and correct formulas.</td>
+
+        </tr>
+
+        <tr>
+
+          <td>FORMAT</td>
+
+          <td>Include formulas, examples, and practice questions.</td>
+
+        </tr>
+
+        <tr>
+
+          <td>FINAL PROMPT</td>
+
+          <td>Act as a science educator. Explain the mole concept and Avogadro's number. Teach me how to convert between moles, particles, and mass using simple explanations and correct formulas. Include formulas, examples, and practice questions.</td>
+
+        </tr>
+
+        <!-- EXAMPLE 5 -->
+
+        <tr>
+
+          <td>ROLE</td>
+
+          <td>Act as a chemistry problem-solving coach.</td>
+
+        </tr>
+
+        <tr>
+
+          <td>TASK</td>
+
+          <td>Explain how to identify limiting and excess reactants.</td>
+
+        </tr>
+
+        <tr>
+
+          <td>CONTEXT</td>
+
+          <td>I am studying reactants and products in chemical reactions.</td>
+
+        </tr>
+
+        <tr>
+
+          <td>CONSTRAINTS</td>
+
+          <td>Show the calculations and avoid skipping steps.</td>
+
+        </tr>
+
+        <tr>
+
+          <td>FORMAT</td>
+
+          <td>Give a sample problem with a complete solution.</td>
+
+        </tr>
+
+        <tr>
+
+          <td>FINAL PROMPT</td>
+
+          <td>Act as a chemistry problem-solving coach. Explain how to identify limiting and excess reactants in a chemical reaction. I am studying reactants and products. Show the calculations and avoid skipping steps. Give a sample problem with a complete solution.</td>
+
+        </tr>
+
+        <!-- EXAMPLE 6 -->
+
+        <tr>
+
+          <td>ROLE</td>
+
+          <td>Act as a Chemistry 2 teacher.</td>
+
+        </tr>
+
+        <tr>
+
+          <td>TASK</td>
+
+          <td>Teach me how to calculate percent yield.</td>
+
+        </tr>
+
+        <tr>
+
+          <td>CONTEXT</td>
+
+          <td>I am learning the difference between actual yield and theoretical yield.</td>
+
+        </tr>
+
+        <tr>
+
+          <td>CONSTRAINTS</td>
+
+          <td>Use the correct formula and explain the meaning of each value.</td>
+
+        </tr>
+
+        <tr>
+
+          <td>FORMAT</td>
+
+          <td>Provide a formula, sample problem, and solution.</td>
+
+        </tr>
+
+        <tr>
+
+          <td>FINAL PROMPT</td>
+
+          <td>Act as a Chemistry 2 teacher. Teach me how to calculate percent yield and explain the difference between actual yield and theoretical yield. Use the correct formula and explain the meaning of each value. Provide a formula, sample problem, and solution.</td>
+
+        </tr>
+
+        <!-- EXAMPLE 7 -->
+
+        <tr>
+
+          <td>ROLE</td>
+
+          <td>Act as a chemistry researcher.</td>
+
+        </tr>
+
+        <tr>
+
+          <td>TASK</td>
+
+          <td>Explain chemical reactions that happen in everyday life.</td>
+
+        </tr>
+
+        <tr>
+
+          <td>CONTEXT</td>
+
+          <td>I want to connect Chemistry 2 concepts to real-life situations.</td>
+
+        </tr>
+
+        <tr>
+
+          <td>CONSTRAINTS</td>
+
+          <td>Use familiar examples and explain the chemical changes.</td>
+
+        </tr>
+
+        <tr>
+
+          <td>FORMAT</td>
+
+          <td>Present five examples in a numbered list.</td>
+
+        </tr>
+
+        <tr>
+
+          <td>FINAL PROMPT</td>
+
+          <td>Act as a chemistry researcher. Explain chemical reactions that happen in everyday life and connect them to Chemistry 2 concepts. Use familiar examples and explain the chemical changes. Present five examples in a numbered list.</td>
+
+        </tr>
+
+        <!-- EXAMPLE 8 -->
+
+        <tr>
+
+          <td>ROLE</td>
+
+          <td>Act as a chemistry laboratory instructor.</td>
+
+        </tr>
+
+        <tr>
+
+          <td>TASK</td>
+
+          <td>Explain the law of conservation of mass.</td>
+
+        </tr>
+
+        <tr>
+
+          <td>CONTEXT</td>
+
+          <td>I am studying how atoms are rearranged during chemical reactions.</td>
+
+        </tr>
+
+        <tr>
+
+          <td>CONSTRAINTS</td>
+
+          <td>Explain why matter is neither created nor destroyed in a chemical reaction.</td>
+
+        </tr>
+
+        <tr>
+
+          <td>FORMAT</td>
+
+          <td>Use a short explanation and a balanced equation.</td>
+
+        </tr>
+
+        <tr>
+
+          <td>FINAL PROMPT</td>
+
+          <td>Act as a chemistry laboratory instructor. Explain the law of conservation of mass and how atoms are rearranged during chemical reactions. Explain why matter is neither created nor destroyed in a chemical reaction. Use a short explanation and a balanced equation.</td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</body>
+
+</html>

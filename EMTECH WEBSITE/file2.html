@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<style>
+  .physics-title-box {
+    position: relative;
+    display: inline-block;
+    padding: 1.2rem 2.5rem;
+    text-align: center;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  }
+
+  /* Soft Nebula Glow Behind the Text */
+  .physics-title-box::before {
+    content: "";
+    position: absolute;
+    inset: 15% 10%;
+    background: radial-gradient(ellipse at center, rgba(127, 90, 240, 0.5), rgba(56, 189, 248, 0.2), transparent 70%);
+    filter: blur(20px);
+    z-index: -1;
+  }
+
+  /* Orbital Atom / Planet Ring Around the Title */
+  .physics-orbit {
+    position: absolute;
+    top: 52%;
+    left: 50%;
+    width: 110%;
+    height: 46%;
+    border: 2px solid rgba(94, 234, 212, 0.35);
+    border-radius: 50%;
+    transform: translate(-50%, -50%) rotate(-8deg);
+    pointer-events: none;
+    box-shadow: 0 0 14px rgba(127, 90, 240, 0.35);
+  }
+
+  /* Orbiting Electron / Star Particle */
+  .physics-orbit::after {
+    content: "";
+    position: absolute;
+    top: -5px;
+    right: 20%;
+    width: 9px;
+    height: 9px;
+    background: #5eead4;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #5eead4, 0 0 18px #ffffff;
+  }
+
+  /* Main Galaxy H1 Title */
+  .physics-h1 {
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin: 0;
+    line-height: 1.05;
+
+    /* Animated Nebula Gradient Fill */
+    background: linear-gradient(
+      115deg,
+      #ffffff 0%,
+      #c4b5fd 25%,
+      #818cf8 50%,
+      #38bdf8 75%,
+      #5eead4 90%,
+      #ffffff 100%
+    );
+    background-size: 240% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    /* Cosmic Starlight Drop Shadow */
+    filter: drop-shadow(0 0 18px rgba(129, 140, 248, 0.55))
+            drop-shadow(0 4px 12px rgba(0, 0, 0, 0.85));
+
+    animation: nebulaFlow 6s linear infinite;
+  }
+
+  @keyframes nebulaFlow {
+    0% { background-position: 0% center; }
+    100% { background-position: 240% center; }
+  }
+</style>
+
+<div class="physics-title-box">
+  <div class="physics-orbit"></div>
+  <h1 class="physics-h1">Physics 2</h1>
+</div>
+
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CosmoVerse Physics 2-Folders</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #18123b, #050714 80%);
+      color: #f4f6ff;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      padding: 3rem 1.5rem;
+    }
+
+    /* 4x2 Responsive Grid for 8 Folders */
+    .galaxy-folders-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.8rem 1.4rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* Individual File Folder */
+    .galaxy-folder {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      color: #f4f6ff;
+      padding: 1.5rem 1.35rem 1.35rem;
+      margin-top: 14px; /* Space for the top folder tab */
+      border-radius: 0 16px 16px 16px;
+      cursor: pointer;
+
+      /* Deep Space Glass Body */
+      background: linear-gradient(145deg, rgba(24, 32, 74, 0.85), rgba(10, 14, 36, 0.94));
+      border: 1px solid rgba(139, 92, 246, 0.4);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    /* Raised Folder Top Tab */
+    .galaxy-folder::before {
+      content: "";
+      position: absolute;
+      top: -14px;
+      left: -1px;
+      width: 92px;
+      height: 14px;
+      background: linear-gradient(90deg, #7f5af0, #4f46e5);
+      border: 1px solid rgba(165, 180, 252, 0.5);
+      border-bottom: none;
+      border-radius: 10px 12px 0 0;
+      transition: background 0.28s ease, width 0.28s ease;
+    }
+
+    /* Subtle Star Accent */
+    .galaxy-folder::after {
+      content: "✦";
+      position: absolute;
+      top: 1rem;
+      right: 1.15rem;
+      font-size: 0.95rem;
+      color: #5eead4;
+      opacity: 0.65;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    /* Hover Effects */
+    .galaxy-folder:hover {
+      transform: translateY(-7px) scale(1.02);
+      border-color: #5eead4;
+      box-shadow: 0 14px 32px rgba(94, 234, 212, 0.22),
+                  0 0 18px rgba(127, 90, 240, 0.35);
+    }
+
+    .galaxy-folder:hover::before {
+      background: linear-gradient(90deg, #5eead4, #38bdf8);
+      width: 108px;
+    }
+
+    .galaxy-folder:hover::after {
+      opacity: 1;
+      transform: rotate(45deg) scale(1.25);
+    }
+
+    .galaxy-folder:active {
+      transform: translateY(-2px) scale(0.99);
+    }
+
+    .folder-id {
+      font-family: 'Courier New', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      color: #5eead4;
+      margin-bottom: 0.45rem;
+    }
+
+    .folder-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 0.5rem;
+    }
+
+    .folder-info {
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: #a6b1e1;
+      margin-bottom: 1.1rem;
+    }
+
+    .folder-open {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #c4b5fd;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .galaxy-folder:hover .folder-open {
+      color: #5eead4;
+    }
+  </style>
+</head>
+<body>
+
+<style>
+  /* Top-Right Bar Positioning */
+  .galaxy-top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    width: 100%;
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end; /* Moves the button to the top-right */
+  }
+
+  /* Galaxy-Themed Back Button */
+  .galaxy-back-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.72rem 1.5rem;
+    border-radius: 999px;
+    text-decoration: none;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    font-size: 0.92rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #ffffff;
+
+    /* Nebula Glass Background & Glowing Border */
+    background: linear-gradient(135deg, rgba(24, 32, 74, 0.88), rgba(79, 70, 229, 0.45));
+    border: 1px solid rgba(139, 92, 246, 0.6);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45),
+                0 0 14px rgba(127, 90, 240, 0.35);
+    overflow: hidden;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
+  }
+
+  /* Starlight Shine Sweep on Hover */
+  .galaxy-back-btn::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transform: skewX(-25deg);
+    transition: left 0.5s ease;
+  }
+
+  .galaxy-back-btn:hover {
+    transform: translateY(-2px);
+    border-color: #5eead4;
+    color: #5eead4;
+    box-shadow: 0 8px 25px rgba(94, 234, 212, 0.35),
+                0 0 18px rgba(127, 90, 240, 0.45);
+  }
+
+  .galaxy-back-btn:hover::after {
+    left: 140%;
+  }
+
+  .galaxy-back-btn:active {
+    transform: scale(0.98);
+  }
+
+  .back-arrow {
+    font-size: 1.1rem;
+    transition: transform 0.25s ease;
+  }
+
+  .galaxy-back-btn:hover .back-arrow {
+    transform: translateX(-4px);
+  }
+</style>
+
+<!-- Place this right at the top inside your <body> -->
+<nav class="galaxy-top-bar">
+  <a href="mainpage.html" class="galaxy-back-btn">
+    <span class="back-arrow">←</span>
+    <span>✦ Back to Main Page</span>
+  </a>
+</nav>
+
+
+  <div class="galaxy-folders-grid" class="galaxy-folder"></div>
+    <!-- Folder 1 -->
+    <a href="physics2-folder1.html" class="galaxy-folder">
+      <div>
+        <div class="folder-id">FOLDER // 01</div>
+        <h3 class="folder-name">Prompt Archive 01</h3>
+        <p class="folder-info">Explore cosmic AI prompts and space-themed experiments.</p>
+      </div>
+      <span class="folder-open">Open Folder →</span>
+    </a>
+
+    <!-- Folder 2 -->
+    <a href="physics2-folder2.html" class="galaxy-folder">
+      <div>
+        <div class="folder-id">FOLDER // 02</div>
+        <h3 class="folder-name">Prompt Archive 02</h3>
+        <p class="folder-info">Creative generation and deep-space storytelling prompts.</p>
+      </div>
+      <span class="folder-open">Open Folder →</span>
+    </a>
+
+    <!-- Folder 3 -->
+    <a href="physics2-folder3.html" class="galaxy-folder">
+      <div>
+        <div class="folder-id">FOLDER // 03</div>
+        <h3 class="folder-name">Prompt Archive 03</h3>
+        <p class="folder-info">Coding, web design, and interactive UI prompt logs.</p>
+      </div>
+      <span class="folder-open">Open Folder →</span>
+    </a>
+
+    <!-- Folder 4 -->
+    <a href="physics2-folder4.html" class="galaxy-folder">
+      <div>
+        <div class="folder-id">FOLDER // 04</div>
+        <h3 class="folder-name">Prompt Archive 04</h3>
+        <p class="folder-info">Scientific research, astronomy, and astrophysics data.</p>
+      </div>
+      <span class="folder-open">Open Folder →</span>
+    </a>
+
+    <!-- Folder 5 -->
+    <a href="physics2-folder5.html" class="galaxy-folder">
+      <div>
+        <div class="folder-id">FOLDER // 05</div>
+        <h3 class="folder-name">Prompt Archive 05</h3>
+        <p class="folder-info">Visual design, nebula palettes, and layout concepts.</p>
+      </div>
+      <span class="folder-open">Open Folder →</span>
+    </a>
+
+    <!-- Folder 6 -->
+    <a href="physics2-folder6.html" class="galaxy-folder">
+      <div>
+        <div class="folder-id">FOLDER // 06</div>
+        <h3 class="folder-name">Prompt Archive 06</h3>
+        <p class="folder-info">Problem-solving workflows and logic-based prompts.</p>
+      </div>
+      <span class="folder-open">Open Folder →</span>
+    </a>
+
+    <!-- Folder 7 -->
+    <a href="physics2-folder7.html" class="galaxy-folder">
+      <div>
+        <div class="folder-id">FOLDER // 07</div>
+        <h3 class="folder-name">Prompt Archive 07</h3>
+        <p class="folder-info">Group 5 collaborative notes and mission briefings.</p>
+      </div>
+      <span class="folder-open">Open Folder →</span>
+    </a>
+
+    <!-- Folder 8 -->
+    <a href="physics2-folder8.html" class="galaxy-folder">
+      <div>
+        <div class="folder-id">FOLDER // 08</div>
+        <h3 class="folder-name">Prompt Archive 08</h3>
+        <p class="folder-info">Experimental concepts and future space projections.</p>
+      </div>
+      <span class="folder-open">Open Folder →</span>
+    </a>
+  </div>
+    
+
+</body>
+</html>

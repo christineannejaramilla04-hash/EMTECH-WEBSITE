@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cosmos Archive — 50 Knowledge Folders</title>
+  <style>
+    :root {
+      --bg-deep: #050714;
+      --bg-nebula-1: #1a103c;
+      --bg-nebula-2: #0b2447;
+      --card-bg: rgba(18, 25, 56, 0.72);
+      --card-border: rgba(124, 156, 255, 0.35);
+      --accent: #7f5af0;
+      --accent-glow: #2cb67d;
+      --text-main: #f4f6ff;
+      --text-muted: #a6b1e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 20% 20%, var(--bg-nebula-1), transparent 50%),
+                  radial-gradient(circle at 80% 75%, var(--bg-nebula-2), transparent 55%),
+                  var(--bg-deep);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* ================= SPACE BACKGROUND ELEMENTS ================= */
+    #starfield {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .space-decor {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    /* Planets */
+    .planet {
+      position: absolute;
+      border-radius: 50%;
+      filter: drop-shadow(0 0 25px rgba(127, 90, 240, 0.35));
+    }
+
+    .planet-1 {
+      width: 150px;
+      height: 150px;
+      top: 8%;
+      left: -30px;
+      background: radial-gradient(circle at 30% 30%, #ff9a76, #8e3b46 65%, #2b0f1e);
+      animation: floatSlow 14s ease-in-out infinite;
+    }
+
+    .planet-2 {
+      width: 110px;
+      height: 110px;
+      bottom: 10%;
+      right: 4%;
+      background: radial-gradient(circle at 35% 30%, #64dfdf, #27496d 70%, #0c1821);
+      animation: floatSlow 18s ease-in-out infinite reverse;
+    }
+
+    /* Saturn Ring */
+    .planet-2::after {
+      content: "";
+      position: absolute;
+      width: 190px;
+      height: 36px;
+      border: 6px solid rgba(166, 227, 233, 0.45);
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-24deg);
+    }
+
+    /* Floating Astronaut */
+    .astronaut {
+      position: fixed;
+      top: 14%;
+      right: 6%;
+      width: 90px;
+      z-index: 2;
+      pointer-events: none;
+      animation: astroFloat 9s ease-in-out infinite;
+      filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.25));
+    }
+
+    /* Drifting Asteroids */
+    .asteroid {
+      position: absolute;
+      background: radial-gradient(circle at 30% 30%, #8d99ae, #4a4e69 70%, #22223b);
+      border-radius: 42% 58% 63% 37% / 45% 42% 58% 55%;
+      opacity: 0.75;
+    }
+
+    .asteroid-1 {
+      width: 28px;
+      height: 22px;
+      top: 25%;
+      left: -40px;
+      animation: driftAcross 28s linear infinite;
+    }
+
+    .asteroid-2 {
+      width: 18px;
+      height: 15px;
+      top: 68%;
+      left: -40px;
+      animation: driftAcross 21s linear infinite 7s;
+    }
+
+    .asteroid-3 {
+      width: 36px;
+      height: 28px;
+      top: 45%;
+      left: -50px;
+      animation: driftAcross 35s linear infinite 14s;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-18px); }
+    }
+
+    @keyframes astroFloat {
+      0%, 100% { transform: translate(0, 0) rotate(-6deg); }
+      50% { transform: translate(-12px, -22px) rotate(8deg); }
+    }
+
+    @keyframes driftAcross {
+      0% { transform: translateX(0) rotate(0deg); }
+      100% { transform: translateX(110vw) rotate(360deg); }
+    }
+
+    /* ================= MAIN CONTAINER ================= */
+    .container {
+      position: relative;
+      z-index: 3;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    header h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      letter-spacing: 1px;
+      background: linear-gradient(90deg, #ffffff, #a5b4fc, #5eead4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 600px;
+      margin: 0 auto 1.5rem;
+    }
+
+    .search-bar {
+      width: 100%;
+      max-width: 440px;
+      padding: 0.8rem 1.2rem;
+      border-radius: 999px;
+      border: 1px solid var(--card-border);
+      background: rgba(15, 23, 52, 0.85);
+      color: var(--text-main);
+      font-size: 1rem;
+      outline: none;
+      backdrop-filter: blur(8px);
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .search-bar:focus {
+      border-color: #7f5af0;
+      box-shadow: 0 0 18px rgba(127, 90, 240, 0.45);
+    }
+
+    /* ================= 50 FOLDERS GRID ================= */
+    .folders-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .folder-card {
+      position: relative;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 1.35rem 1.1rem 1.1rem;
+      margin-top: 12px;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Folder Top Tab */
+    .folder-card::before {
+      content: "";
+      position: absolute;
+      top: -11px;
+      left: 14px;
+      width: 68px;
+      height: 11px;
+      background: linear-gradient(90deg, #7f5af0, #5a67d8);
+      border-radius: 8px 8px 0 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .folder-card:hover {
+      transform: translateY(-6px) scale(1.02);
+      border-color: #5eead4;
+      box-shadow: 0 10px 28px rgba(94, 234, 212, 0.2);
+    }
+
+    .folder-num {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #5eead4;
+      letter-spacing: 1px;
+      margin-bottom: 0.4rem;
+    }
+
+    .folder-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 0.45rem;
+      color: #ffffff;
+    }
+
+    .folder-tag {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* ================= TOPIC DETAIL PAGE VIEW ================= */
+    #topic-page {
+      display: none;
+      max-width: 820px;
+      margin: 1.5rem auto;
+      background: rgba(14, 20, 48, 0.88);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 2.5rem;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: linear-gradient(90deg, #7f5af0, #4f46e5);
+      color: #fff;
+      border: none;
+      padding: 0.7rem 1.3rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 1.8rem;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .back-btn:hover {
+      opacity: 0.9;
+      transform: translateX(-3px);
+    }
+
+    .topic-badge {
+      display: inline-block;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      background: rgba(94, 234, 212, 0.15);
+      color: #5eead4;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+    }
+
+    #topic-title {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: #ffffff;
+    }
+
+    #topic-body p {
+      line-height: 1.75;
+      color: #d8e0ff;
+      font-size: 1.05rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .key-facts {
+      background: rgba(255, 255, 255, 0.04);
+      border-left: 4px solid #7f5af0;
+      padding: 1.1rem 1.4rem;
+      border-radius: 0 12px 12px 0;
+      margin-top: 1.5rem;
+    }
+
+    .key-facts h3 {
+      font-size: 1rem;
+      color: #a5b4fc;
+      margin-bottom: 0.5rem;
+    }
+
+    .key-facts ul {
+      padding-left: 1.2rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Twinkling Starfield -->
+  <canvas id="starfield"></canvas>
+
+  <!-- Planets & Asteroids -->
+  <div class="space-decor">
+    <div class="planet planet-1"></div>
+    <div class="planet planet-2"></div>
+    <div class="asteroid asteroid-1"></div>
+    <div class="asteroid asteroid-2"></div>
+    <div class="asteroid asteroid-3"></div>
+  </div>
+
+  <!-- Floating Astronaut SVG -->
+  <svg class="astronaut" viewBox="0 0 200 220" xmlns="http://w3.org">
+    <!-- Backpack -->
+    <rect x="52" y="65" width="96" height="80" rx="18" fill="#94a3b8" />
+    <!-- Legs -->
+    <rect x="68" y="135" width="24" height="52" rx="12" fill="#f8fafc" transform="rotate(10 68 135)" />
+    <rect x="108" y="135" width="24" height="52" rx="12" fill="#f8fafc" transform="rotate(-12 108 135)" />
+    <!-- Arms -->
+    <rect x="30" y="78" width="24" height="52" rx="12" fill="#f8fafc" transform="rotate(28 30 78)" />
+    <rect x="146" y="78" width="24" height="52" rx="12" fill="#f8fafc" transform="rotate(-32 146 78)" />
+    <!-- Torso -->
+    <rect x="62" y="72" width="76" height="72" rx="22" fill="#ffffff" />
+    <rect x="82" y="90" width="36" height="24" rx="5" fill="#334155" />
+    <circle cx="92" cy="102" r="4" fill="#38bdf8" />
+    <circle cx="108" cy="102" r="4" fill="#f43f5e" />
+    <!-- Helmet -->
+    <circle cx="100" cy="48" r="36" fill="#ffffff" />
+    <ellipse cx="100" cy="48" rx="26" ry="20" fill="#0f172a" />
+    <!-- Visor Glare -->
+    <path d="M82 40 Q95 33 112 40" stroke="#38bdf8" stroke-width="3" fill="none" stroke-linecap="round" />
+  </svg>
+
+  <div class="container">
+    <!-- HOME VIEW: 50 FOLDERS -->
+    <div id="home-view">
+      <header>
+
+        _____________
+<style>
+  .cosmoverse-wrapper {
+    position: relative;
+    display: inline-block;
+    padding: 1rem 2rem;
+    margin-bottom: 0.75rem;
+    text-align: center;
+  }
+
+  /* Subtle glowing nebula aura behind the text */
+  .cosmoverse-wrapper::before {
+    content: "";
+    position: absolute;
+    inset: 10% 5%;
+    background: radial-gradient(ellipse at center, rgba(127, 90, 240, 0.45), rgba(44, 182, 125, 0.15), transparent 70%);
+    filter: blur(22px);
+    z-index: -1;
+    animation: pulseNebula 5s ease-in-out infinite alternate;
+  }
+
+  /* Decorative planetary orbit ring passing behind the title */
+  .orbit-ring {
+    position: absolute;
+    top: 52%;
+    left: 50%;
+    width: 112%;
+    height: 44%;
+    border: 2px solid rgba(165, 180, 252, 0.3);
+    border-radius: 50%;
+    transform: translate(-50%, -50%) rotate(-6deg);
+    pointer-events: none;
+    box-shadow: 0 0 15px rgba(127, 90, 240, 0.35);
+  }
+
+  /* Tiny orbiting star/moon dot on the ring */
+  .orbit-ring::after {
+    content: "";
+    position: absolute;
+    top: -5px;
+    left: 22%;
+    width: 9px;
+    height: 9px;
+    background: #5eead4;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #5eead4, 0 0 20px #ffffff;
+  }
+
+  /* Main Big Galaxy Heading */
+  .cosmoverse-heading {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    font-size: clamp(3.2rem, 8vw, 6.2rem);
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin: 0;
+    line-height: 1.05;
+
+    /* Animated Galaxy Nebula Gradient inside the letters */
+    background: linear-gradient(
+      115deg,
+      #ffffff 0%,
+      #c4b5fd 22%,
+      #818cf8 45%,
+      #38bdf8 68%,
+      #5eead4 85%,
+      #ffffff 100%
+    );
+    background-size: 250% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    /* Outer Cosmic Glow */
+    filter: drop-shadow(0 0 18px rgba(129, 140, 248, 0.55))
+            drop-shadow(0 4px 12px rgba(0, 0, 0, 0.8));
+
+    animation: galaxyShimmer 7s linear infinite;
+  }
+
+  @keyframes galaxyShimmer {
+    0% { background-position: 0% center; }
+    100% { background-position: 250% center; }
+  }
+
+  @keyframes pulseNebula {
+    0% { transform: scale(0.95); opacity: 0.75; }
+    100% { transform: scale(1.08); opacity: 1; }
+  }
+</style>
+
+<div class="cosmoverse-wrapper">
+  <div class="orbit-ring"></div>
+  <h1 class="cosmoverse-heading">CosmoVerse</h1>
+</div>
+
+
+
+
+_____________
+<style>
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background-color: #0f172a;
+    color: white;
+  }
+  .nav-links {
+    display: flex;
+    list-style: none;
+    gap: 1.5rem;
+  }
+  .nav-links a {
+    color: #cbd5e1;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover {
+    color: #38bdf8;
+  }
+</style>
+
+<nav class="navbar">
+  <div class="logo"><strong>WELCOME!</strong></div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+_____________
+
+<style>
+  .galaxy-boxes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    max-width: 1000px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  }
+
+  .galaxy-box {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-decoration: none;
+    color: #f4f6ff;
+    padding: 1.75rem 1.5rem;
+    border-radius: 18px;
+    overflow: hidden;
+
+    /* Deep Space Glass Background */
+    background: linear-gradient(145deg, rgba(24, 32, 74, 0.85), rgba(10, 14, 36, 0.92));
+    border: 1px solid rgba(139, 92, 246, 0.35);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  /* Subtle Nebula Glow Inside Each Box */
+  .galaxy-box::before {
+    content: "";
+    position: absolute;
+    top: -40%;
+    right: -40%;
+    width: 180px;
+    height: 180px;
+    background: radial-gradient(circle, rgba(127, 90, 240, 0.35), transparent 70%);
+    pointer-events: none;
+    transition: transform 0.4s ease, opacity 0.4s ease;
+  }
+
+  /* Tiny Twinkling Star Accent */
+  .galaxy-box::after {
+    content: "✦";
+    position: absolute;
+    top: 1.1rem;
+    right: 1.25rem;
+    font-size: 1rem;
+    color: #5eead4;
+    opacity: 0.6;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+
+  /* Hover & Click Effects */
+  .galaxy-box:hover {
+    transform: translateY(-7px) scale(1.02);
+    border-color: #5eead4;
+    box-shadow: 0 14px 32px rgba(94, 234, 212, 0.22),
+                0 0 18px rgba(127, 90, 240, 0.35);
+  }
+
+  .galaxy-box:hover::before {
+    transform: scale(1.3);
+  }
+
+  .galaxy-box:hover::after {
+    opacity: 1;
+    transform: rotate(45deg) scale(1.2);
+  }
+
+  .galaxy-box:active {
+    transform: translateY(-2px) scale(0.99);
+  }
+
+  .box-tag {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #5eead4;
+    margin-bottom: 0.5rem;
+  }
+
+  .box-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin: 0 0 0.6rem;
+    color: #ffffff;
+  }
+
+  .box-desc {
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: #a6b1e1;
+    margin: 0 0 1.25rem;
+  }
+
+  .box-cta {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #c4b5fd;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .galaxy-box:hover .box-cta {
+    color: #5eead4;
+  }
+</style>
+
+<div class="galaxy-boxes-grid">
+  <!-- Box 1 -->
+  <a href="#sector-1" class="galaxy-box">
+    <div>
+      <div class="box-tag">Sector 01</div>
+      <h3 class="box-title">Black Holes</h3>
+      <p class="box-desc">Explore singularities, event horizons, and spacetime distortion.</p>
+    </div>
+    <span class="box-cta">Enter Sector →</span>
+  </a>
+
+  <!-- Box 2 -->
+  <a href="#sector-2" class="galaxy-box">
+    <div>
+      <div class="box-tag">Sector 02</div>
+      <h3 class="box-title">Nebulae & Stars</h3>
+      <p class="box-desc">Discover stellar nurseries where new stars and planets are born.</p>
+    </div>
+    <span class="box-cta">Enter Sector →</span>
+  </a>
+
+  <!-- Box 3 -->
+  <a href="#sector-3" class="galaxy-box">
+    <div>
+      <div class="box-tag">Sector 03</div>
+      <h3 class="box-title">Exoplanets</h3>
+      <p class="box-desc">Journey to distant worlds orbiting stars beyond our solar system.</p>
+    </div>
+    <span class="box-cta">Enter Sector →</span>
+  </a>
+
+  <!-- Box 4 -->
+  <a href="#sector-4" class="galaxy-box">
+    <div>
+      <div class="box-tag">Sector 04</div>
+      <h3 class="box-title">Dark Matter</h3>
+      <p class="box-desc">Uncover the invisible cosmic web holding galaxies together.</p>
+    </div>
+    <span class="box-cta">Enter Sector →</span>
+  </a>
+
+  <!-- Box 5 -->
+  <a href="#sector-5" class="galaxy-box">
+    <div>
+      <div class="box-tag">Sector 05</div>
+      <h3 class="box-title">Space Missions</h3>
+      <p class="box-desc">Follow rovers, telescopes, and astronauts pushing human frontiers.</p>
+    </div>
+    <span class="box-cta">Enter Sector →</span>
+  </a>
+
+  <!-- Box 6 -->
+  <a href="#sector-6" class="galaxy-box">
+    <div>
+      <div class="box-tag">Sector 06</div>
+      <h3 class="box-title">Quantum Cosmos</h3>
+      <p class="box-desc">See how subatomic particles govern the largest structures in space.</p>
+    </div>
+    <span class="box-cta">Enter Sector →</span>
+  </a>
+</div>
